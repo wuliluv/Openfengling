@@ -43,7 +43,7 @@ source_dump/
 
 ## 完整性说明
 
-- `app/engine/license_client.py` 取自原版安装负载，是**未修改的原版**，不含破解补丁。其 SHA-256：
+- `app/engine/license_client.py` 取自原版安装负载，是**未修改的原版**。其 SHA-256：
   `dc3f6aea9784b73e070a1a9c77cbb1d3056eb7df2ca2cfd17a8e014cb1eafd1f`
 - 所有 Python 文件均已通过 `ast.parse` 语法解析（87/87）。
 - `MANIFEST.sha256` 记录本目录 `app/` 下全部 155 个文件的 SHA-256，可用 `sha256sum -c MANIFEST.sha256` 校验。
