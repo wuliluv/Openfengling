@@ -1,5 +1,6 @@
 # Openfengling
-没有经过字节码反编译或反混淆的溜溜梅产出物
+没有经过字节码反编译或反混淆的溜溜梅 [溜溜梅](https://www.liuliumei.com/ "溜溜梅")产出物
+不知道这个作者是不是在使用苏诺 [苏诺](https://www.suno.com/ "suno - 你的AI助手")的时候想疯狂上传**自己**的高品质音乐作品时被苏诺的版权检测直接一马当先拦下, 随后与溜溜梅 [溜溜梅](https://www.liuliumei.com/ "溜溜梅")聊天产出了这么一坨没啥用的狗屎, 你继续收费 [收费](https://zh.wikipedia.org/wiki/%E6%94%B6%E8%B2%BB/ "收费").
 
 ## 来源与提取方式
 
@@ -52,3 +53,22 @@ source_dump/
 ## 未纳入的文件
 
 CPython 解释器、第三方 site-packages、ffmpeg/ffprobe、AV 编解码 DLL、应用图标和许可证文本属于运行库或资源文件，没有混进源码目录。
+
+## 价目表(2612223)
+
+<img width="1203" height="349" alt="image" src="https://github.com/user-attachments/assets/33f600df-7b10-4754-9a14-6409bba933de" />
+授权
+授权价格
+下载免费，使用需要授权激活；一个卡密绑定一台电脑。
+天卡¥5
+1天
+周卡¥14.9
+7天
+月卡¥49
+30天
+加送 2 样
+季卡¥129
+90天
+年卡¥399
+365天
+
