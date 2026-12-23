@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 280px; font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 14px; color:#172033; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    p { margin: 0 0 10px; color:#64748b; line-height:1.45; }
+    button { width: 100%; height: 34px; border: 0; border-radius: 6px; background: #0f766e; color: white; font-weight: 600; }
+    #status { margin-top: 10px; color: #334155; line-height: 1.4; }
+    .privacy { margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0; font-size:11px; color:#64748b; }
+  </style>
+</head>
+<body>
+  <h1>风聆Studio 登录助手</h1>
+  <p>请打开风聆Studio并点“Google 登录”。软件会自动完成安全连接，不需要填写或发送任何码。</p>
+  <div id="status">等待风聆Studio发起连接。</div>
+  <button id="refresh" type="button">重新检测连接状态</button>
+  <p class="privacy">隐私说明：仅在你主动连接时，或从风聆Studio发起分轨时，读取当前 Suno 登录状态和所选歌曲页面的必要操作状态；只与本机风聆Studio（127.0.0.1）通信，不会上传到第三方服务器（包括开发者或广告服务器）。</p>
+  <script src="popup.js"></script>
+</body>
+</html>

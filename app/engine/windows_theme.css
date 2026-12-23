@@ -1,0 +1,87 @@
+/* 风聆Studio Windows 5.0 专用配色（2026-12-12 刘晨一定：方案 B「深蓝 + 青绿带光感」）。
+   只在 Windows 上由 web_app.windows_theme_page() 插进页面 <head>，Mac 页面不经过这里。
+   每条选择器都以 html[data-fl-os="windows"] 开头（tests/test_windows_theme.py 检查）。
+   出错（玫红 #fb7185）、警示（琥珀 #fbbf24）、完成（浅绿 #86efac）三种状态色和主色青绿分开，不能并成一个。 */
+html[data-fl-os="windows"], html[data-fl-os="windows"][data-fl-tab] {
+  --bg: #0b1220; --panel: #0b111a; --panel-solid: #0e1722;
+  --glass-line: #203044; --line: #1a2738;
+  --text: #e6edf7; --muted: #8494aa; --faint: #5f7088;
+  --brand-grad: linear-gradient(145deg, #0f766e, #0e7490);
+  --field-bg: #070d14; --field-focus: #0b1520;
+  --fl-accent: #2dd4bf !important; --fl-accent-rgb: 45,212,191 !important;
+  --brand-blue: #22d3ee; --brand-purple: #14b8a6; --brand-pink: #fb7185;
+  color-scheme: dark;
+}
+html[data-fl-os="windows"] .fl-stage[data-state="done"], html[data-fl-os="windows"] .fl-login[data-state="ok"], html[data-fl-os="windows"][data-fl-login="ok"] #tabLogin { --fl-accent: #86efac; --fl-accent-rgb: 134,239,172; }
+html[data-fl-os="windows"] .fl-stage[data-state="failed"], html[data-fl-os="windows"] .fl-login[data-state="off"], html[data-fl-os="windows"][data-fl-login="off"] #tabLogin { --fl-accent: #fb7185; --fl-accent-rgb: 251,113,133; }
+html[data-fl-os="windows"] .fl-stage[data-state="limited"], html[data-fl-os="windows"] .fl-login[data-state="pending"], html[data-fl-os="windows"][data-fl-login="pending"] #tabLogin { --fl-accent: #fbbf24; --fl-accent-rgb: 251,191,36; }
+html[data-fl-os="windows"] .fl-stage[data-state="login"] { --fl-accent: #2dd4bf; --fl-accent-rgb: 45,212,191; }
+html[data-fl-os="windows"][data-fl-tab="tabLogin"] { --fl-accent: #2dd4bf !important; --fl-accent-rgb: 45,212,191 !important; }
+html[data-fl-os="windows"] body { background: radial-gradient(52vmax 40vmax at 84% -8%, rgba(45,212,191,.10), transparent 62%), linear-gradient(160deg, #0f1a2b 0%, #0b1220 70%); background-attachment: fixed; }
+html[data-fl-os="windows"] header { background: #0a101b; border-bottom-color: #1a2738; }
+html[data-fl-os="windows"] nav.tabs { background: #0d1622; border-right-color: #1a2738; }
+html[data-fl-os="windows"] .tabs .tab-btn[data-tab="tabLogin"] { --fl-num: #67e8f9; --fl-tab: #22d3ee; }
+html[data-fl-os="windows"] .tabs .tab-btn[data-tab="tabUpload"] { --fl-num: #5eead4; --fl-tab: #2dd4bf; }
+html[data-fl-os="windows"] .tabs .tab-btn[data-tab="tabLyrics"] { --fl-num: #7dd3fc; --fl-tab: #38bdf8; }
+html[data-fl-os="windows"] .tabs .tab-btn[data-tab="tabDownload"] { --fl-num: #93c5fd; --fl-tab: #60a5fa; }
+html[data-fl-os="windows"] .tabs .tab-btn[data-tab="tabStems"] { --fl-num: #6ee7b7; --fl-tab: #34d399; }
+html[data-fl-os="windows"] .tabs .tab-btn[data-tab="tabCleanup"] { --fl-num: #fcd34d; --fl-tab: #fbbf24; }
+html[data-fl-os="windows"] .tabs .tab-btn[data-tab="tabHistory"] { --fl-num: #a5b4fc; --fl-tab: #818cf8; }
+html[data-fl-os="windows"] .tabs .tab-btn[data-tab="tabSupport"] { --fl-num: #bef264; --fl-tab: #a3e635; }
+html[data-fl-os="windows"] .tabs .tab-btn.active { background: rgba(45,212,191,.12); border-color: rgba(45,212,191,.55); box-shadow: inset 0 0 18px rgba(45,212,191,.10); color: #ffffff; }
+html[data-fl-os="windows"] .tabs .tab-btn.active::before { text-shadow: 0 0 10px rgba(45,212,191,.5); }
+html[data-fl-os="windows"] .panel, html[data-fl-os="windows"] section.panel, html[data-fl-os="windows"] #flStage { background: #0b111a; border-color: #203044; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+html[data-fl-os="windows"] .mark { background: linear-gradient(145deg, #0f766e, #0e7490); box-shadow: none; color: #ffffff; }
+html[data-fl-os="windows"] .lic-brand .name > span { background: none; -webkit-text-fill-color: #2dd4bf; color: #2dd4bf; }
+html[data-fl-os="windows"] button.primary:enabled, html[data-fl-os="windows"] button.green:enabled, html[data-fl-os="windows"] #tabStems #stemStart:enabled, html[data-fl-os="windows"] #tabStems .stem-download.primary:enabled {
+  background: linear-gradient(135deg, #0f766e, #0e7490); border: 1px solid #2dd4bf; color: #f8fafc; box-shadow: 0 6px 18px rgba(20,184,166,.28); }
+html[data-fl-os="windows"] button.primary:enabled:hover, html[data-fl-os="windows"] button.green:enabled:hover, html[data-fl-os="windows"] #tabStems #stemStart:enabled:hover { background: linear-gradient(135deg, #0f766e, #0e7490); box-shadow: 0 6px 18px rgba(20,184,166,.28); }
+html[data-fl-os="windows"] button.red { background: #3a1d2a; border: 1px solid #754057; color: #f4b8ca; box-shadow: none; }
+html[data-fl-os="windows"] button.red:hover { background: #4a2334; box-shadow: none; }
+html[data-fl-os="windows"] #flStage .dropzone .dz-icon, html[data-fl-os="windows"] #flStage .dropzone > span:first-child { background: linear-gradient(145deg, #0f766e, #0e7490); box-shadow: none; color: #fff; }
+html[data-fl-os="windows"] .dot { background: #fb7185; box-shadow: none; }
+html[data-fl-os="windows"] .dot.ok { background: #86efac; box-shadow: none; }
+html[data-fl-os="windows"] .lic-card { background: #0e1722; border-color: #203044; }
+html[data-fl-os="windows"] .faq-dialog, html[data-fl-os="windows"] .update-dialog-card, html[data-fl-os="windows"] th { background: #0e1722; }
+html[data-fl-os="windows"] input, html[data-fl-os="windows"] textarea, html[data-fl-os="windows"] select { background: #070d14; border-color: #203044; }
+html[data-fl-os="windows"] input[type=checkbox], html[data-fl-os="windows"] progress { accent-color: #2dd4bf; }
+html[data-fl-os="windows"] .bar, html[data-fl-os="windows"] #flStage .bar { background: #2dd4bf; box-shadow: 0 0 10px rgba(45,212,191,.5); }
+html[data-fl-os="windows"] h2::after { box-shadow: 0 0 10px rgba(45,212,191,.5); }
+html[data-fl-os="windows"] .lic-machine { background: #070d14; border: 1px solid #203044; }
+html[data-fl-os="windows"] .lic-machine code { color: #2dd4bf; }
+html[data-fl-os="windows"] .lic-copy { background: #0e1722; border-color: #203044; color: #e6edf7; }
+html[data-fl-os="windows"] .google-helper-tip { background: rgba(45,212,191, .07); border-color: rgba(45,212,191, .3); }
+html[data-fl-os="windows"]::-webkit-scrollbar, html[data-fl-os="windows"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+html[data-fl-os="windows"]::-webkit-scrollbar-track, html[data-fl-os="windows"] ::-webkit-scrollbar-track { background: transparent; }
+html[data-fl-os="windows"]::-webkit-scrollbar-corner, html[data-fl-os="windows"] ::-webkit-scrollbar-corner { background: transparent; }
+html[data-fl-os="windows"]::-webkit-scrollbar-thumb, html[data-fl-os="windows"] ::-webkit-scrollbar-thumb { background: #3a516c; border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+
+/* 分轨页：Mac 的紫粉渐变按钮和勾选框写死在 stem_ui.css 里，这里逐个改成青绿 */
+html[data-fl-os="windows"] #tabStems #stemStart, html[data-fl-os="windows"] #tabStems .stem-download.primary { background: linear-gradient(135deg, #0f766e, #0e7490); border: 1px solid #2dd4bf; box-shadow: 0 6px 18px rgba(20,184,166,.28); }
+html[data-fl-os="windows"] #tabStems #stemStart:hover, html[data-fl-os="windows"] #tabStems .stem-download.primary:hover { box-shadow: 0 8px 24px rgba(20,184,166,.4); }
+html[data-fl-os="windows"] #tabStems input[type=checkbox], html[data-fl-os="windows"] #tabStems progress, html[data-fl-os="windows"] input[type="checkbox"] { accent-color: #2dd4bf; }
+/* 几个带渐变的次要按钮 */
+html[data-fl-os="windows"] #installHelperBtn, html[data-fl-os="windows"] #cleanupScanBtn { border-color: rgba(45,212,191,.45); color: #99f6e4; background: linear-gradient(135deg, rgba(34,211,238,.10), rgba(45,212,191,.12)); }
+html[data-fl-os="windows"] #installHelperBtn:hover, html[data-fl-os="windows"] #cleanupScanBtn:hover { color: #fff; border-color: transparent; background: linear-gradient(115deg, #0e7490, #0f766e); box-shadow: 0 10px 26px rgba(20,184,166,.35); }
+html[data-fl-os="windows"] #tabDownload #sunoDownloadChooseFolder { border-color: rgba(45,212,191,.5); color: #99f6e4; }
+html[data-fl-os="windows"] header::after { box-shadow: 0 0 18px rgba(45,212,191,.45); }
+/* 出错一律用玫红 #fb7185 一族，在深蓝底上要看得清（Mac 旧浅色主题留下的深玫红在深底上看不清） */
+html[data-fl-os="windows"][data-fl-login="off"] .tabs .tab-btn[data-tab="tabLogin"]::after, html[data-fl-os="windows"] .tabs .tab-btn[data-tab="tabLogin"]::after { background: #fb7185; box-shadow: 0 0 8px rgba(251,113,133,.6); }
+html[data-fl-os="windows"][data-fl-login="ok"] .tabs .tab-btn[data-tab="tabLogin"]::after { background: #86efac; box-shadow: 0 0 8px rgba(134,239,172,.6); }
+html[data-fl-os="windows"][data-fl-login="pending"] .tabs .tab-btn[data-tab="tabLogin"]::after { background: #fbbf24; box-shadow: 0 0 8px rgba(251,191,36,.6); }
+html[data-fl-os="windows"] .fl-login[data-state="off"] .fl-login-orb::before { background: #fb7185; color: #2a0a12; }
+html[data-fl-os="windows"] .fl-login[data-state="ok"] .fl-login-orb::before { background: #86efac; color: #052e16; }
+html[data-fl-os="windows"] .errbox { border-color: rgba(251,113,133,.45); background: rgba(251,113,133,.08); color: #fecdd3; }
+html[data-fl-os="windows"] .lic-error { border-color: rgba(251,113,133,.45); background: rgba(251,113,133,.08); color: #fecdd3; }
+html[data-fl-os="windows"] .errbox-title, html[data-fl-os="windows"] .customer-error-message { color: #fda4af; }
+html[data-fl-os="windows"] #localBackendOffline { background: rgba(30,12,18,.94) !important; border-color: #fb7185 !important; box-shadow: 0 18px 48px rgba(0,0,0,.6), 0 0 24px rgba(251,113,133,.28) !important; }
+/* 对话框 */
+html[data-fl-os="windows"] .faq-foot { border-top-color: #1a2738; }
+html[data-fl-os="windows"] .faq-dialog { box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+html[data-fl-os="windows"] .lic-machine { box-shadow: none; }
+html[data-fl-os="windows"] #stemWebState[data-verification="true"] {
+  color: #fde68a;
+  border-left: 3px solid #fbbf24;
+  padding: 6px 10px;
+  font-weight: 600;
+}

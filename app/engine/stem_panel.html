@@ -1,0 +1,51 @@
+<section class="panel wide stem-panel" aria-labelledby="stemHeading">
+  <div class="stem-heading"><h2 id="stemHeading">分轨与伴奏 <span class="help-tip"><button class="help-tip-trigger" type="button" aria-label="分轨使用说明" aria-expanded="false" aria-controls="stemIntro">i</button><span id="stemIntro" class="help-tip-content" role="tooltip">粘贴 Suno 已生成歌曲的链接，开始分轨；完成后勾选需要的音轨下载。</span></span></h2><button id="stemNew" type="button" hidden disabled>换一首歌</button></div>
+  <div id="stemNextCard" class="stem-next-card" hidden>
+    <div class="stem-next-main" aria-hidden="true"><strong id="stemNextTime"></strong><span id="stemNextLabel"></span></div>
+    <div class="stem-next-track" aria-hidden="true"><span id="stemNextBar"></span></div>
+    <p id="stemNextNote" class="stem-next-note" aria-hidden="true"></p>
+    <p id="stemSubmitCooldown" class="stem-sr-only" role="status" hidden></p>
+  </div>
+  <div id="stemWorkspaceContent">
+  <form id="stemJobForm" class="stem-job-form">
+    <div class="stem-source-grid"><div><label class="stem-field-label" for="stemSongUrl">Suno 歌曲链接 <span class="help-tip"><button class="help-tip-trigger" type="button" aria-label="支持的歌曲说明" aria-expanded="false" aria-controls="stemSourceHelp">i</button><span id="stemSourceHelp" class="help-tip-content" role="tooltip">仅支持已经在 Suno 中生成的歌曲；可粘贴 Copy Link 分享链接或完整歌曲网址。</span></span></label><input id="stemSongUrl" type="url" autocomplete="off" placeholder="粘贴 Suno 的 Copy Link 分享链接或歌曲网址" disabled></div></div>
+    <input id="stemMode" type="hidden" value="auto_split">
+    <label class="stem-cost-confirm"><input id="stemCostConfirmed" type="checkbox">确认使用有权处理的歌曲，并消耗 Suno 积分。</label>
+    <div class="stem-start-row"><button id="stemStart" class="primary" type="submit" disabled>开始分轨</button><span id="stemStartHint" class="stem-start-hint" role="status" hidden>勾选上面的确认后即可开始。</span></div>
+    <p class="hint stem-start-note">每首按整组分离计费，约扣 50 Suno 积分（以 Suno 为准）；完成后再勾选要下载哪几条，试听和重复下载不会再扣。</p>
+  </form>
+  </div>
+  <div id="stemProgress" class="stem-progress" role="group" aria-labelledby="stemProgressTitle" hidden>
+    <div class="stem-progress-heading"><span class="stem-progress-name"><strong id="stemProgressTitle">正在准备</strong><span id="stemProgressPercent" class="stem-progress-percent" aria-hidden="true"></span></span><span id="stemProgressDetail"></span></div>
+    <progress id="stemProgressBar" max="1" aria-label="分轨进度"></progress>
+    <ol class="stem-progress-steps"><li>准备歌曲</li><li>Suno 分轨</li><li>取回音轨</li><li>完成</li></ol>
+    <p id="stemProgressHint" class="stem-progress-hint">处理中，不用重复点击。可以先去上传或下载，回来后进度还在。</p>
+    <p id="stemCooldown" class="stem-cooldown" hidden></p>
+  </div>
+  <div class="stem-status-row"><p id="stemLoadState" role="status" aria-live="polite">正在连接分轨服务……</p><button id="stemRefresh" type="button" hidden>重新检测状态</button></div>
+  <div id="stemWebHandoff" class="stem-callout" hidden>
+    <p id="stemWebState" role="status" aria-live="polite"></p>
+    <label id="stemWebConfirmRow" class="stem-cost-confirm" hidden><input id="stemWebAutoConfirmed" type="checkbox">确认本次分轨可能按 Suno 规则消耗积分。</label>
+    <div class="stem-actions"><button id="stemWebPrepare" type="button" disabled hidden>重新打开 Suno 页面</button><button id="stemWebCheck" type="button" disabled hidden>重新读取结果</button></div>
+    <div id="stemWebBanks" class="stem-save-options" hidden><label for="stemWebBank">选择一组已完成的结果</label><select id="stemWebBank" disabled><option value="">请先选择结果</option></select><button id="stemWebImport" type="button" disabled>取回所选音轨</button></div>
+  </div>
+  <div id="stemResults" hidden>
+    <div class="stem-result-heading"><h3>分轨完成 <span class="help-tip"><button class="help-tip-trigger" type="button" aria-label="分轨结果使用说明" aria-expanded="false" aria-controls="stemResultHelp">i</button><span id="stemResultHelp" class="help-tip-content" role="tooltip">勾选需要的音轨后下载，可以先试听。</span></span></h3></div>
+    <div id="stemPairTracks" class="stem-tracks">
+      <article class="stem-track"><label class="stem-track-select"><input id="stemPairRemove" type="checkbox" checked><h3>伴奏</h3></label><div class="stem-duration"></div><audio id="stemRemoveAudio" controls preload="metadata" aria-label="试听伴奏"></audio></article>
+      <article class="stem-track"><label class="stem-track-select"><input id="stemPairExtract" type="checkbox" checked><h3>人声</h3></label><div class="stem-duration"></div><audio id="stemExtractAudio" controls preload="metadata" aria-label="试听人声"></audio></article>
+    </div>
+    <div id="stemMultiTracks" class="stem-tracks" hidden></div>
+    <details id="stemMoreTracks" class="stem-more-tracks" hidden><summary id="stemMoreTracksSummary">其余音轨</summary><div id="stemMoreTrackList" class="stem-tracks"></div></details>
+    <div class="stem-save-options"><label for="stemFormat">格式</label><select id="stemFormat"><option value="mp3">MP3</option><option value="wav">WAV</option></select>
+      <div id="stemPairActions" class="stem-actions"><a id="stemDownloadMain" class="stem-download primary" data-stem-download="pair" download>下载所选 2 条（ZIP）</a></div>
+      <div id="stemMultiActions" class="stem-actions" hidden><a id="stemDownloadSelection" class="stem-download primary" download>下载所选</a><button id="stemSelectAll" type="button">全选</button><a id="stemDownloadAll" class="stem-download" download>全部下载</a></div>
+    </div>
+    <p id="stemSaveState" role="status" aria-live="polite">勾选音轨后点下载，选择保存位置。</p><button id="stemExportCheck" type="button" hidden>重新检测文件准备进度</button>
+  </div>
+  <details id="stemMore" class="stem-more"><summary>历史记录与帮助</summary>
+    <div id="stemTaskTools" class="stem-task-tools" hidden><label for="stemHistory">分离记录</label><select id="stemHistory" disabled><option value="">暂无分离记录</option></select><button id="stemTaskRefresh" type="button">刷新记录</button><button id="stemPause" type="button" disabled hidden>停止等待</button></div>
+    <details id="stemSupport" hidden><summary>查看 / 复制排障信息</summary><textarea id="stemSupportText" aria-label="伴奏排障信息" rows="6" readonly></textarea><button id="stemCopySupport" type="button">复制排障信息</button><p id="stemCopyState" role="status" aria-live="polite"></p></details>
+    <p class="stem-quality-note">伴奏由乐器、效果及和声轨本机合成；AI 分轨可能有串音或静音轨。WAV 是转换格式，并非无损母带。历史双轨结果仍可下载。试听和重复下载不会再次分离。停止等待不会取消已提交的云端任务或退回积分。</p>
+  </details>
+</section>
